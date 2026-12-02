@@ -1,0 +1,16 @@
+# Hourly: is the Oracle VM's health checker alive? It pushes heartbeat.json every 15 minutes; older than 50 minutes
+# means the VM or its cron died: the run fails and GitHub e-mails it.
+name: watchdog
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 watchdog.py
